@@ -38,6 +38,13 @@ def test_day_of_week_from_nanotime_is_tuesday_on_2026_06_02() -> None:
     assert out == {"day_of_week": "Tuesday"}
 
 
+def test_day_of_week_accepts_nanotime_sent_as_text() -> None:
+    seconds = datetime(2026, 6, 2, 12, 0, tzinfo=timezone.utc).timestamp()
+    ns = str(int(seconds * 1_000_000_000))
+    out = dispatch_tool("day_of_week_from_nanotime", {"nanotime": ns})
+    assert out == {"day_of_week": "Tuesday"}
+
+
 def test_translate_tuesday_to_spanish() -> None:
     out = dispatch_tool(
         "translate",

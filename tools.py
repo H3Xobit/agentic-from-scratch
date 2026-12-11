@@ -44,7 +44,11 @@ def get_nanotime() -> dict[str, int]:
 
 def day_of_week_from_nanotime(nanotime: int) -> dict[str, str]:
     """Return the English day-of-week (e.g. "Tuesday") for a ns timestamp."""
-    seconds = nanotime / 1_000_000_000
+    try:
+        ticks = int(nanotime)
+    except (TypeError, ValueError):
+        return {"error": "nanotime must be an integer number of nanoseconds"}
+    seconds = ticks / 1_000_000_000
     dt = datetime.fromtimestamp(seconds, tz=timezone.utc)
     return {"day_of_week": dt.strftime("%A")}
 
